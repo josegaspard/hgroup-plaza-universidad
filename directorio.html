@@ -218,7 +218,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
 
             <!-- Right: Desktop Navigation -->
             <nav class="hidden lg:flex flex-1 items-center justify-start gap-8 pl-24">
-                <a href="index.html#mapa" class="text-[11px] font-bold uppercase tracking-[0.2em] text-plaza-black border-b border-transparent hover:border-plaza-gold hover:text-plaza-purple transition-all duration-300 py-1">Mapa</a>
+                <a href="mapa.html" class="text-[11px] font-bold uppercase tracking-[0.2em] text-plaza-black border-b border-transparent hover:border-plaza-gold hover:text-plaza-purple transition-all duration-300 py-1">Mapa</a>
                 <a href="contacto.html" class="text-[11px] font-bold uppercase tracking-[0.2em] text-plaza-black border-b border-transparent hover:border-plaza-gold hover:text-plaza-purple transition-all duration-300 py-1">Contacto</a>
             </nav>
             <div class="lg:hidden w-6 ml-auto"></div>
@@ -234,7 +234,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
             <a href="index.html" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Inicio</a>
             <a href="directorio.html" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Directorio</a>
             <a href="promociones.html" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Eventos y promociones</a>
-            <a href="index.html#mapa" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Mapa</a>
+            <a href="mapa.html" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Mapa</a>
             <a href="contacto.html" class="text-3xl font-serif text-plaza-black hover:text-plaza-purple transition-colors">Contacto</a>
         </nav>
         <div class="absolute bottom-12 text-center w-full">
@@ -378,7 +378,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
                 </div>
 
                 <!-- Ver en el plano (#29): abre el mapa interactivo y ubica la tienda -->
-                <a id="modal-plano" href="index.html#mapa" class="inline-flex items-center gap-3 self-start text-xs font-bold uppercase tracking-[0.2em] text-plaza-black border border-plaza-purple rounded-full px-6 py-3 mb-8 hover:bg-plaza-purple hover:text-white transition-all duration-300">
+                <a id="modal-plano" href="mapa.html" class="inline-flex items-center gap-3 self-start text-xs font-bold uppercase tracking-[0.2em] text-plaza-black border border-plaza-purple rounded-full px-6 py-3 mb-8 hover:bg-plaza-purple hover:text-white transition-all duration-300">
                     <i class="fas fa-map-location-dot"></i> Ver en el plano
                 </a>
 
@@ -535,7 +535,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
 
             // Ver en el plano (#29): pasa el nombre de la tienda para ubicarla en el mapa interactivo
             var _pl = document.getElementById('modal-plano');
-            if (_pl) _pl.href = 'index.html?tienda=' + encodeURIComponent(s.title) + '#mapa';
+            if (_pl) _pl.href = 'mapa.html?tienda=' + encodeURIComponent(s.title);
         }
 
         // ── Galería de fotos del local (miniaturas) + lightbox con leyenda ──
@@ -780,7 +780,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
                         <li><a href="index.html" class="hover:text-white transition-colors duration-300">Inicio</a></li>
                         <li><a href="directorio.html" class="hover:text-white transition-colors duration-300">Directorio</a></li>
                         <li><a href="promociones.html" class="hover:text-white transition-colors duration-300">Eventos y promociones</a></li>
-                        <li><a href="index.html#mapa" class="hover:text-white transition-colors duration-300">Mapa</a></li>
+                        <li><a href="mapa.html" class="hover:text-white transition-colors duration-300">Mapa</a></li>
                     </ul>
                     <div class="flex gap-8 mt-8">
                     <a href="https://www.instagram.com/plazauniversidad" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white hover:text-plaza-gold transition-colors transform hover:-translate-y-1 duration-300"><i class="fab fa-instagram text-lg"></i></a>
@@ -1049,7 +1049,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
         var web = x.web || (soc.web && soc.web !== '#' ? soc.web : '');
         var h = '';
         // el plano de Plaza Universidad vive en index.html#mapa y se ubica con ?tienda=
-        h += '<a href="index.html?tienda=' + encodeURIComponent(s.title) + '#mapa">' + IA.map + ' Ver ubicación en el mapa</a>';
+        h += '<a href="mapa.html?tienda=' + encodeURIComponent(s.title) + '">' + IA.map + ' Ver ubicación en el mapa</a>';
         h += '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(PLAZA.dir) + '">' + IA.ruta + ' Cómo llegar</a>';
         h += '<a href="tel:' + String(tel).replace(/\D/g,'') + '">' + IA.tel + ' Llamar</a>';
         h += x.wa ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + String(x.wa).replace(/\D/g,'') + '">' + IA.wa + ' WhatsApp</a>'
