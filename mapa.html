@@ -146,6 +146,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
 .um-z[data-fam=vacio]{fill:var(--c-vacio);fill-opacity:.0;stroke:#b9b0c2;cursor:default}
 .um-z:not([data-fam=vacio]):hover,.um-z:focus-visible,.um-z.is-hit{fill:#1a1a2e;fill-opacity:.85}
 .um-wrap.has-hit .um-z:not(.is-hit){opacity:.25}
+.um-ink{pointer-events:none}
 .um-wrap[data-filter] .um-z{opacity:.15}
 .um-wrap[data-filter=compras] .um-z[data-fam=compras],.um-wrap[data-filter=gastronomia] .um-z[data-fam=gastronomia],
 .um-wrap[data-filter=entretenimiento] .um-z[data-fam=entretenimiento],.um-wrap[data-filter=servicios] .um-z[data-fam=servicios],
@@ -282,7 +283,7 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
       Object.keys(TAXO).forEach(function(f){Object.keys(TAXO[f]).forEach(function(g){CAT2FAM[n(g)]=f;(TAXO[f][g]||[]).forEach(function(c){CAT2FAM[n(c)]=f;});});});
       var EXTRA={'sears':'Compras','fast food':'Gastronomía','italiana':'Gastronomía','asiatica':'Gastronomía','japonesa':'Gastronomía','snacks':'Gastronomía','cortes y parrilla':'Gastronomía','cines':'Entretenimiento','juegos y arcades':'Entretenimiento','bancos':'Servicios','oficinas':'Servicios'};
       function famOf(st){ if(!st||st.name==='Disponible') return null; var c=n(st.cat); return CAT2FAM[c]||EXTRA[c]||'Compras'; }
-      var wrap=document.getElementById('umWrap'), card=document.getElementById('umCard'), zones=[];
+      var wrap=document.getElementById('umWrap'), card=document.getElementById('umCard'), zones=[], clips={}, hov=null;
       var tip=document.createElement('div'); tip.className='um-tip'; tip.hidden=true; tip.setAttribute('aria-hidden','true'); wrap.appendChild(tip);
       document.querySelectorAll('.um-plan').forEach(function(pl){
         var fid=pl.dataset.floor, f=D.floors[fid]; if(!f) return;
@@ -299,11 +300,18 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
           if(fam){ p.setAttribute('tabindex','0'); p.setAttribute('role','button'); }
           svg.appendChild(p); zones.push(p);
         });
+        var cp=document.createElementNS(ns,'clipPath'); cp.id='umclip-'+fid; var defs=document.createElementNS(ns,'defs'); defs.appendChild(cp);
+        if(!document.getElementById('umwhite')){ defs.insertAdjacentHTML('beforeend','<filter id="umwhite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.2126 -0.7152 -0.0722 1 0"/><feComponentTransfer><feFuncA type="linear" slope="2" intercept="-0.2"/></feComponentTransfer></filter>'); }
+        var ink=document.createElementNS(ns,'image'); ink.setAttribute('href',f.base+'?v4'); ink.setAttribute('x',0); ink.setAttribute('y',0); ink.setAttribute('width',VB[2]); ink.setAttribute('height',VB[3]);
+        ink.setAttribute('preserveAspectRatio','xMidYMid meet'); ink.setAttribute('class','um-ink'); ink.setAttribute('clip-path','url(#umclip-'+fid+')'); ink.setAttribute('filter','url(#umwhite)'); ink.setAttribute('aria-hidden','true');
+        svg.insertBefore(defs,svg.firstChild); svg.appendChild(ink); clips[fid]=cp;
         pl.appendChild(img); pl.appendChild(svg);
       });
       function same(p){ return p.dataset.name?zones.filter(function(x){return x.dataset.name===p.dataset.name;}):[p]; }
       var hits=null;
-      function mark(list){ zones.forEach(function(x){x.classList.toggle('is-hit',!!list&&list.indexOf(x)>-1);}); wrap.classList.toggle('has-hit',!!list); }
+      function inkUp(){ Object.keys(clips).forEach(function(k){ var c=clips[k]; while(c.firstChild) c.removeChild(c.firstChild);
+        zones.forEach(function(z){ if(z.dataset.floor===k&&(z.classList.contains('is-hit')||(z===hov&&z.dataset.name))){ var q=document.createElementNS(ns,'polygon'); q.setAttribute('points',z.getAttribute('points')); c.appendChild(q); } }); }); }
+      function mark(list){ zones.forEach(function(x){x.classList.toggle('is-hit',!!list&&list.indexOf(x)>-1);}); wrap.classList.toggle('has-hit',!!list); inkUp(); }
       function showTip(p){
         var r=p.getBoundingClientRect(), w=wrap.getBoundingClientRect();
         tip.innerHTML='<strong></strong><span></span>';
@@ -323,9 +331,9 @@ body.bg-white, section.bg-white, main.bg-white{background-color:#f2f1f4 !importa
       card.querySelector('.um-card__x').addEventListener('click',function(){ card.hidden=true; mark(hits); });
       document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!card.hidden){ card.hidden=true; mark(hits); } });
       zones.forEach(function(p){
-        p.addEventListener('mouseenter',function(){ showTip(p); if(card.hidden) mark(same(p)); });
-        p.addEventListener('mouseleave',function(){ tip.hidden=true; if(card.hidden) mark(hits); });
-        p.addEventListener('focus',function(){ showTip(p); }); p.addEventListener('blur',function(){ tip.hidden=true; });
+        p.addEventListener('mouseenter',function(){ hov=p; showTip(p); if(card.hidden) mark(same(p)); else inkUp(); });
+        p.addEventListener('mouseleave',function(){ hov=null; tip.hidden=true; if(card.hidden) mark(hits); else inkUp(); });
+        p.addEventListener('focus',function(){ hov=p; showTip(p); inkUp(); }); p.addEventListener('blur',function(){ hov=null; tip.hidden=true; inkUp(); });
         p.addEventListener('click',function(){ openCard(p); });
         p.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCard(p); } });
       });
